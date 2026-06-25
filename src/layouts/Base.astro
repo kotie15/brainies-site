@@ -1,0 +1,57 @@
+---
+/**
+ * Base.astro — the HTML shell every page uses.
+ * Sets <head> (meta, fonts, SEO), loads global CSS, and renders a page via <slot/>.
+ */
+import "../styles/global.css";
+import { site } from "../data/site.js";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = site.defaultTitle,
+  description = site.defaultDescription,
+} = Astro.props;
+
+// GT Alpina (trial) is self-hosted for local dev only and lives under the
+// Pages base path. Injected as a string so the base resolves correctly.
+// In production the trial files are gitignored/absent, so the stack falls
+// back to Fraunces (loaded via <link> below) — no broken text.
+const base = import.meta.env.BASE_URL;
+const gtAlpina = `
+@font-face{font-family:"GT Alpina";src:url("${base}fonts/GT-Alpina-Standard-Regular-Trial.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"GT Alpina";src:url("${base}fonts/GT-Alpina-Standard-Regular-Italic-Trial.otf") format("opentype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"GT Alpina";src:url("${base}fonts/GT-Alpina-Standard-Medium-Trial.otf") format("opentype");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"GT Alpina";src:url("${base}fonts/GT-Alpina-Standard-Bold-Trial.otf") format("opentype");font-weight:700;font-style:normal;font-display:swap}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#FFFAF0" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+
+    <!-- Fonts: Inclusive Sans (body) + Fraunces (heading fallback / production) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700&family=Inclusive+Sans:wght@400;500;700&display=swap"
+    />
+    <style is:inline set:html={gtAlpina}></style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,54 @@
+---
+/**
+ * Benefits.astro (§4) — 4 benefit blocks with inline SVG icons (Lucide paths).
+ * 4-up desktop, 2-up tablet, 1-up mobile.
+ */
+import Section from "./ui/Section.astro";
+import { benefits, benefitsIntro } from "../data/benefits.js";
+
+// Minimal inline Lucide-style icon paths keyed by name (no external dependency).
+const icons = {
+  brain: '<path d="M12 5a3 3 0 0 0-3 3 3 3 0 0 0-3 3 3 3 0 0 0 1 5.5V19a2 2 0 0 0 2 2h.5a2 2 0 0 0 2-2V5z"/><path d="M12 5a3 3 0 0 1 3 3 3 3 0 0 1 3 3 3 3 0 0 1-1 5.5V19a2 2 0 0 1-2 2h-.5a2 2 0 0 1-2-2V5z"/>',
+  wind: '<path d="M2 12h13a3 3 0 1 0-3-3"/><path d="M2 17h17a3 3 0 1 1-3 3"/><path d="M2 7h7a3 3 0 1 0-3-3"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+};
+---
+<Section id="benefits" band="surface" labelledby="benefits-h">
+  <h2 id="benefits-h" class="benefits__title">{benefitsIntro}</h2>
+  <ul class="benefits__grid">
+    {benefits.map((b) => (
+      <li class="benefit">
+        <span class="benefit__icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" set:html={icons[b.icon]} />
+        </span>
+        <h3 class="benefit__title">{b.title}</h3>
+        <p class="benefit__blurb">{b.blurb}</p>
+      </li>
+    ))}
+  </ul>
+</Section>
+
+<style>
+  .benefits__title { text-align: center; margin-bottom: var(--space-12); max-width: 22ch; margin-inline: auto; }
+  .benefits__grid {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+  .benefit { display: flex; flex-direction: column; gap: var(--space-2); text-align: center; align-items: center; }
+  .benefit__icon {
+    display: grid; place-items: center;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--bg-band);
+    color: var(--text-primary);
+    margin-bottom: var(--space-2);
+  }
+  .benefit__blurb { color: var(--text-muted); font-size: var(--text-base); max-width: 32ch; }
+
+  @media (min-width: 640px) { .benefits__grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .benefits__grid { grid-template-columns: repeat(4, 1fr); } }
+</style>

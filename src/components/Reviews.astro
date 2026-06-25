@@ -1,0 +1,43 @@
+---
+/**
+ * Reviews.astro (§14) — written customer reviews (replaces JudgeMe widget).
+ * 4.9 average summary + static review cards from data/reviews.js.
+ */
+import Section from "./ui/Section.astro";
+import StarRating from "./ui/StarRating.astro";
+import { reviews, reviewsSummary } from "../data/reviews.js";
+---
+<Section id="reviews" band="surface" labelledby="reviews-h">
+  <div class="rev__head">
+    <p class="eyebrow">Customer Reviews</p>
+    <h2 id="reviews-h">{reviewsSummary.average} out of 5</h2>
+    <StarRating score={5} label={`Based on ${reviewsSummary.count} reviews`} />
+  </div>
+  <ul class="rev__grid">
+    {reviews.map((r) => (
+      <li class="rev">
+        <StarRating score={r.rating} />
+        <h3 class="rev__title">{r.title}</h3>
+        <p class="rev__body">{r.body}</p>
+        <p class="rev__name">— {r.name} <span class="rev__date">· {r.date}</span></p>
+      </li>
+    ))}
+  </ul>
+</Section>
+
+<style>
+  .rev__head { text-align: center; display: flex; flex-direction: column; gap: var(--space-2); align-items: center; margin-bottom: var(--space-12); }
+  .rev__date { color: var(--text-muted); font-weight: var(--weight-regular); }
+  .rev__grid { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr; gap: var(--space-6); }
+  .rev {
+    display: flex; flex-direction: column; gap: var(--space-2);
+    padding: var(--space-6);
+    background: var(--bg-page);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius);
+  }
+  .rev__title { font-size: var(--text-lg); }
+  .rev__body { color: var(--text-muted); }
+  .rev__name { font-size: var(--text-sm); color: var(--text-muted); font-weight: var(--weight-medium); }
+  @media (min-width: 768px) { .rev__grid { grid-template-columns: repeat(3, 1fr); } }
+</style>

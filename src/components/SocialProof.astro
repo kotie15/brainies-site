@@ -1,0 +1,58 @@
+---
+/**
+ * SocialProof.astro (§11) — "Join 10,000+ busy minds" + testimonial cards +
+ * video thumbnails (static placeholders that would open a lightbox later).
+ */
+import Section from "./ui/Section.astro";
+import StarRating from "./ui/StarRating.astro";
+import { testimonials, socialSummary, socialHeading } from "../data/reviews.js";
+---
+<Section labelledby="social-h">
+  <div class="social__head">
+    <p class="eyebrow">Social proof</p>
+    <h2 id="social-h">{socialHeading}</h2>
+    <StarRating score={4.9} label={`${socialSummary.average} average rating`} />
+  </div>
+
+  <ul class="social__grid">
+    {testimonials.map((t) => (
+      <li class="tcard">
+        <StarRating score={5} />
+        <h3 class="tcard__title">{t.title}</h3>
+        <blockquote class="tcard__quote">{t.quote}</blockquote>
+        <figcaption class="tcard__cite"><strong>{t.name}</strong></figcaption>
+      </li>
+    ))}
+  </ul>
+
+  <ul class="social__videos" aria-label="Video testimonials">
+    {Array.from({ length: 3 }).map(() => (
+      <li class="vthumb" aria-hidden="true">
+        <span class="vthumb__play">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </li>
+    ))}
+  </ul>
+</Section>
+
+<style>
+  .social__head { text-align: center; display: flex; flex-direction: column; gap: var(--space-3); align-items: center; margin-bottom: var(--space-12); }
+  .social__grid { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr; gap: var(--space-6); }
+  .tcard {
+    display: flex; flex-direction: column; gap: var(--space-3);
+    padding: var(--space-8);
+    background: var(--bg-surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+  }
+  .tcard__title { font-size: var(--text-lg); }
+  .tcard__quote { margin: 0; color: var(--text-muted); }
+  .tcard__cite { color: var(--text-muted); font-size: var(--text-sm); font-weight: var(--weight-medium); }
+
+  .social__videos { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); margin-top: var(--space-12); }
+  .vthumb { aspect-ratio: 16 / 10; background: var(--bg-band); border-radius: var(--radius); display: grid; place-items: center; }
+  .vthumb__play { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--bg-surface); color: var(--text-primary); }
+
+  @media (min-width: 768px) { .social__grid { grid-template-columns: repeat(3, 1fr); } }
+</style>

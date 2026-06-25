@@ -1,0 +1,73 @@
+---
+/**
+ * Hero.astro (§3) — headline, subhead, CTA, guarantee, rating, product pouch.
+ * Two-column on desktop, stacked on mobile. Image is a placeholder until assets
+ * are downloaded into /public/images (M3).
+ */
+import { site } from "../data/site.js";
+import Button from "./ui/Button.astro";
+import StarRating from "./ui/StarRating.astro";
+import { Image } from "astro:assets";
+import { href } from "../lib/links.js";
+import pouch from "../assets/images/hero-pouch.png";
+const { hero } = site;
+---
+<section id="top" class="hero" aria-labelledby="hero-h">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow">{hero.eyebrow}</p>
+      <h1 id="hero-h">{hero.headline}</h1>
+      <p class="hero__sub">{hero.subhead}</p>
+      <div class="hero__actions">
+        <Button href={href(site.cta.href)} variant="primary">{site.cta.label}</Button>
+        <span class="hero__guarantee">{hero.guarantee}</span>
+      </div>
+      <StarRating score={4.9} label={`${hero.rating.score} ${hero.rating.label}`} />
+    </div>
+
+    <div class="hero__media">
+      <Image
+        class="hero__pouch"
+        src={pouch}
+        alt="SuperSaffron Daily Gummies pouch"
+        widths={[400, 600, 900]}
+        sizes="(min-width: 1024px) 45vw, 90vw"
+        format="webp"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { padding-block: var(--section-y); }
+  .hero__grid {
+    display: grid;
+    gap: var(--space-12);
+    align-items: center;
+  }
+  .hero__copy { display: flex; flex-direction: column; gap: var(--space-4); }
+  .hero__sub {
+    font-size: var(--text-lg);
+    color: var(--text-muted);
+  }
+  .hero__actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-block: var(--space-2);
+  }
+  .hero__guarantee { font-size: var(--text-sm); color: var(--text-muted); }
+
+  .hero__pouch {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+  }
+
+  @media (min-width: 1024px) {
+    .hero__grid { grid-template-columns: 1.1fr 0.9fr; }
+  }
+</style>

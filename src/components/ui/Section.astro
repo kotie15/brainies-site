@@ -1,0 +1,44 @@
+---
+/**
+ * Section.astro — wrapper that handles vertical rhythm, optional background band,
+ * an anchor id, and a scroll-reveal animation (reduced-motion safe via global.css).
+ * Use to wrap every homepage section for consistent spacing.
+ */
+interface Props {
+  id?: string;
+  band?: "page" | "surface" | "band";
+  class?: string;
+  labelledby?: string;
+}
+const { id, band = "page", class: cls = "", labelledby } = Astro.props;
+const bandClass = band === "surface" ? "section--surface" : band === "band" ? "section--band" : "";
+---
+<section
+  id={id}
+  class:list={["section", "reveal", bandClass, cls]}
+  aria-labelledby={labelledby}
+>
+  <div class="container">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    animation: reveal-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+  @keyframes reveal-in {
+    to { opacity: 1; transform: none; }
+  }
+  /* Fallback for browsers without scroll-driven animations: show immediately */
+  @supports not (animation-timeline: view()) {
+    .reveal { opacity: 1; transform: none; animation: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; animation: none; }
+  }
+</style>

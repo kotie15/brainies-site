@@ -1,0 +1,138 @@
+---
+/**
+ * BuyBox.astro (§6) — the conversion anchor (#shop). Real product gallery +
+ * quantity toggle (30/90) + offer select (one-time/subscribe) + STUBBED
+ * add-to-cart + badges + "what it helps with" + flavors. Copy from live site.
+ * Selection uses native radios (no JS). Add-to-cart is intentionally non-functional.
+ */
+import Section from "./ui/Section.astro";
+import Button from "./ui/Button.astro";
+import StarRating from "./ui/StarRating.astro";
+import { site } from "../data/site.js";
+import { Image } from "astro:assets";
+import gallery1 from "../assets/images/gallery-1.png";
+import gallery2 from "../assets/images/gallery-2.png";
+import gallery3 from "../assets/images/gallery-3.png";
+import gallery4 from "../assets/images/gallery-4.png";
+import gallery5 from "../assets/images/gallery-5.png";
+const thumbs = [gallery2, gallery3, gallery4, gallery5];
+---
+<Section id="shop" band="band" labelledby="shop-h">
+  <div class="buy">
+    <!-- Gallery -->
+    <div class="buy__gallery">
+      <Image class="buy__main" src={gallery1} alt={site.product} widths={[400, 600, 800]} sizes="(min-width: 1024px) 45vw, 90vw" format="webp" loading="lazy" />
+      <div class="buy__thumbs">
+        {thumbs.map((img, i) => (
+          <Image class="buy__thumb" src={img} alt={`${site.product} view ${i + 2}`} width={200} height={200} format="webp" loading="lazy" />
+        ))}
+      </div>
+    </div>
+
+    <!-- Purchase panel -->
+    <div class="buy__panel">
+      <p class="eyebrow">Pre-order</p>
+      <h2 id="shop-h">{site.product}</h2>
+      <StarRating score={4.9} label="4.9 (10,000+ reviews)" />
+
+      <ul class="buy__badges">
+        {site.badges.map((b) => <li class="pill">{b}</li>)}
+      </ul>
+      <p class="buy__rec">{site.recommendedBy}</p>
+      <p class="buy__blurb">{site.buyBlurb}</p>
+      <p class="buy__price">{site.price}</p>
+
+      <fieldset class="buy__field">
+        <legend>Select quantity <span class="buy__hint">Buy 2 Save 5%</span></legend>
+        <div class="buy__options">
+          <label class="opt"><input type="radio" name="supply" checked /> <span>30-Day Supply</span></label>
+          <label class="opt"><input type="radio" name="supply" /> <span>90-Day Supply</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="buy__field">
+        <legend>Select offer</legend>
+        <div class="buy__options">
+          <label class="opt"><input type="radio" name="purchase" checked /> <span>One-time purchase</span></label>
+          <label class="opt"><input type="radio" name="purchase" /> <span>Monthly Supply <em>· Subscribe &amp; save</em></span></label>
+        </div>
+      </fieldset>
+
+      <Button variant="primary" class="buy__cta" data-stub aria-label="Add to cart (coming soon)">
+        Add to Cart
+      </Button>
+      <p class="buy__note">{site.guarantee}</p>
+
+      <div class="buy__helps">
+        <h3 class="buy__helps-title">What it helps with:</h3>
+        <ul>
+          {site.helpsWith.map((h) => <li>{h}</li>)}
+        </ul>
+      </div>
+
+      <div class="buy__flavors">
+        <span class="buy__flavors-label">Tastes like:</span>
+        {site.flavors.map((f) => <span class="pill">{f}</span>)}
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .buy { display: grid; gap: var(--space-12); align-items: start; }
+  .buy__gallery { display: flex; flex-direction: column; gap: var(--space-4); }
+  .buy__main { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--bg-surface); border-radius: var(--radius); }
+  .buy__thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); }
+  .buy__thumb { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--bg-surface); border-radius: var(--radius-sm); cursor: pointer; }
+
+  .buy__panel {
+    display: flex; flex-direction: column; gap: var(--space-4);
+    background: var(--bg-surface);
+    border-radius: var(--radius);
+    padding: var(--space-8);
+    box-shadow: var(--shadow-card);
+  }
+  .buy__badges { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .buy__rec { font-size: var(--text-sm); color: var(--text-muted); }
+  .buy__blurb { color: var(--text-muted); }
+  .buy__price { font-family: var(--font-heading); font-size: var(--text-2xl); font-weight: var(--weight-bold); }
+
+  .buy__field { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+  .buy__field legend {
+    font-size: var(--text-sm); font-weight: var(--weight-bold);
+    text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted);
+    padding: 0; margin-bottom: var(--space-1);
+    display: flex; align-items: center; gap: var(--space-3);
+  }
+  .buy__hint { color: var(--accent); text-transform: none; letter-spacing: 0; }
+  .buy__options { display: grid; gap: var(--space-2); }
+  .opt {
+    display: flex; align-items: center; gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);
+    cursor: pointer; font-size: var(--text-base);
+  }
+  .opt:has(input:checked) {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+  .opt em { color: var(--text-muted); font-style: normal; font-size: var(--text-sm); }
+  .opt input { accent-color: var(--accent); width: 18px; height: 18px; }
+
+  .buy__cta { width: 100%; margin-top: var(--space-2); }
+  .buy__note { font-size: var(--text-sm); color: var(--text-muted); text-align: center; }
+
+  .buy__helps { display: flex; flex-direction: column; gap: var(--space-2); }
+  .buy__helps-title { font-size: var(--text-base); font-family: var(--font-body); font-weight: var(--weight-bold); }
+  .buy__helps ul { margin: 0; padding-left: var(--space-6); color: var(--text-muted); display: grid; gap: var(--space-1); }
+
+  .buy__flavors { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
+  .buy__flavors-label { font-size: var(--text-sm); color: var(--text-muted); }
+  .pill {
+    font-size: var(--text-sm); font-weight: var(--weight-medium);
+    padding: var(--space-1) var(--space-3);
+    background: var(--bg-band); border-radius: 999px;
+  }
+
+  @media (min-width: 1024px) { .buy { grid-template-columns: 1fr 1fr; } }
+</style>

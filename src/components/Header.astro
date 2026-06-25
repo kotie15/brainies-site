@@ -1,0 +1,95 @@
+---
+/**
+ * Header.astro (§2) — sticky nav: logo, anchor links, primary CTA.
+ * Mobile uses a details/summary disclosure (no JS) for the menu.
+ */
+import { site } from "../data/site.js";
+import { href } from "../lib/links.js";
+import Button from "./ui/Button.astro";
+import { Image } from "astro:assets";
+import logo from "../assets/images/logo.png";
+---
+<header class="header">
+  <div class="container header__inner">
+    <a class="header__logo" href={href("#top")} aria-label={`${site.brand} home`}>
+      <Image src={logo} alt={site.brand} height={32} format="webp" />
+    </a>
+
+    <nav class="header__nav" aria-label="Primary">
+      {site.nav.map((item) => (
+        <a class="header__link" href={href(item.href)}>{item.label}</a>
+      ))}
+    </nav>
+
+    <div class="header__cta">
+      <Button href={href(site.cta.href)} variant="primary">{site.cta.label}</Button>
+    </div>
+
+    <details class="header__menu">
+      <summary aria-label="Open menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </summary>
+      <div class="header__drawer">
+        {site.nav.map((item) => (
+          <a class="header__link" href={href(item.href)}>{item.label}</a>
+        ))}
+        <Button href={href(site.cta.href)} variant="primary">{site.cta.label}</Button>
+      </div>
+    </details>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
+    background: color-mix(in srgb, var(--bg-page) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    padding-block: var(--space-3);
+  }
+  .header__logo { display: inline-flex; align-items: center; }
+  .header__logo img { height: 32px; width: auto; }
+  .header__nav { display: none; gap: var(--space-6); }
+  .header__link {
+    font-size: var(--text-base);
+    font-weight: var(--weight-medium);
+  }
+  .header__cta { display: none; }
+
+  /* Mobile disclosure menu */
+  .header__menu summary {
+    list-style: none;
+    display: inline-flex;
+    color: var(--text-primary);
+    padding: var(--space-2);
+    border-radius: var(--radius-sm);
+  }
+  .header__menu summary::-webkit-details-marker { display: none; }
+  .header__drawer {
+    position: absolute;
+    left: 0; right: 0;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-6) var(--gutter);
+    box-shadow: var(--shadow-card);
+  }
+
+  @media (min-width: 768px) {
+    .header__nav { display: flex; }
+    .header__cta { display: block; }
+    .header__menu { display: none; }
+  }
+</style>

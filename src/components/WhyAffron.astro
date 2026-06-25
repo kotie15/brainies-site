@@ -1,0 +1,60 @@
+---
+/**
+ * WhyAffron.astro (§8) — the science block. Copy from live site.
+ * 28mg standard, real results, PubMed-backed, clean-label promise + hero image.
+ */
+import Section from "./ui/Section.astro";
+import { Image } from "astro:assets";
+import whyAffron from "../assets/images/why-affron.png";
+
+const proofs = [
+  { stat: "The 28mg Standard", label: "The exact 28mg daily dose of Affron® validated by clinical science, standardized to ≥3.5% Lepticrosalides®." },
+  { stat: "Real Results, Naturally", label: "The world's most-awarded saffron extract for mood and sleep — tension reduced in as little as 4 weeks." },
+  { stat: "Proven by PubMed", label: "Backed by 9+ human clinical trials for safety and efficacy." },
+  { stat: "Clean Label Promise", label: "Extracted with a 100% water-based process. DNA-certified, vegan, Non-GMO, solvent-free." },
+];
+---
+<Section id="science" labelledby="why-h">
+  <div class="why">
+    <div class="why__copy">
+      <p class="eyebrow">Brainies Science</p>
+      <h2 id="why-h">Why Affron®</h2>
+      <p class="why__lede">
+        Not all saffron is created equal. While the raw spice has been used for
+        centuries, Affron® is a clinical-grade extract, DNA-certified for purity
+        and backed by peer-reviewed studies — the most scientifically studied
+        saffron in the world for mental well-being.
+      </p>
+      <ul class="why__grid">
+        {proofs.map((p) => (
+          <li class="why__card">
+            <span class="why__stat">{p.stat}</span>
+            <span class="why__label">{p.label}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="why__media">
+      <Image src={whyAffron} alt="Why Affron® — clinical-grade saffron extract" widths={[400, 600, 900]} sizes="(min-width: 1024px) 45vw, 90vw" format="webp" loading="lazy" />
+    </div>
+  </div>
+</Section>
+
+<style>
+  .why { display: grid; gap: var(--space-12); align-items: center; }
+  .why__copy { display: flex; flex-direction: column; gap: var(--space-4); }
+  .why__lede { font-size: var(--text-lg); color: var(--text-muted); }
+  .why__grid { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-top: var(--space-2); }
+  .why__card {
+    display: flex; flex-direction: column; gap: var(--space-1);
+    padding: var(--space-6);
+    background: var(--bg-surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+  }
+  .why__stat { font-family: var(--font-heading); font-size: var(--text-lg); font-weight: var(--weight-bold); }
+  .why__label { font-size: var(--text-sm); color: var(--text-muted); }
+  .why__media img { width: 100%; height: auto; border-radius: var(--radius); }
+  @media (min-width: 1024px) { .why { grid-template-columns: 1fr 1fr; } .why__media { order: 1; } .why__copy { order: 0; } }
+  @media (max-width: 520px) { .why__grid { grid-template-columns: 1fr; } }
+</style>

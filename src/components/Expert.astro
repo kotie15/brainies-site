@@ -1,0 +1,43 @@
+---
+/**
+ * Expert.astro (§9) — Dr. Paria endorsement. Real image + bio from live site.
+ */
+import Section from "./ui/Section.astro";
+import { Image } from "astro:assets";
+import drParia from "../assets/images/dr-paria.png";
+
+const expert = {
+  name: "Dr. Paria",
+  credential: "Hormone & Stress Expert · Naturopathic Doctor",
+  bio:
+    "Dr. Paria is a naturopathic doctor specializing in integrative, evidence-informed approaches to brain health, hormones, and overall wellness. She has extensive experience in clinical nutrition, herbal medicine, and the development of science-backed supplement formulations designed to support real-world health outcomes.",
+};
+---
+<Section band="band" labelledby="expert-h">
+  <figure class="expert">
+    <Image class="expert__photo" src={drParia} alt={`${expert.name}, ${expert.credential}`} widths={[360, 480, 720]} sizes="(min-width: 768px) 360px, 90vw" format="webp" loading="lazy" />
+    <div class="expert__body">
+      <p class="eyebrow">Approved by Experts</p>
+      <h2 id="expert-h" class="expert__h">Approved by Experts</h2>
+      <p class="expert__bio">{expert.bio}</p>
+      <figcaption class="expert__cite">
+        <strong>{expert.name}</strong>
+        <span>{expert.credential}</span>
+      </figcaption>
+    </div>
+  </figure>
+</Section>
+
+<style>
+  .expert { display: grid; gap: var(--space-8); align-items: center; margin: 0; }
+  .expert__photo {
+    width: 100%; max-width: 360px; aspect-ratio: 1; object-fit: cover;
+    border-radius: var(--radius); margin-inline: auto;
+  }
+  .expert__body { display: flex; flex-direction: column; gap: var(--space-4); }
+  .expert__h { margin-top: calc(var(--space-2) * -1); }
+  .expert__bio { font-size: var(--text-lg); color: var(--text-muted); }
+  .expert__cite { display: flex; flex-direction: column; }
+  .expert__cite span { color: var(--text-muted); font-size: var(--text-sm); }
+  @media (min-width: 768px) { .expert { grid-template-columns: 360px 1fr; } }
+</style>

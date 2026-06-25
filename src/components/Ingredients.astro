@@ -1,0 +1,50 @@
+---
+/**
+ * Ingredients.astro (§7) — 4-ingredient deep dive. Card per ingredient:
+ * pill tags + nickname + name + everyday-language explainer. Copy from live site.
+ */
+import Section from "./ui/Section.astro";
+import { ingredients, ingredientsIntro } from "../data/ingredients.js";
+---
+<Section id="ingredients" band="surface" labelledby="ingredients-h">
+  <div class="ing__head">
+    <p class="eyebrow">The Formula</p>
+    <h2 id="ingredients-h">What's Inside Matters</h2>
+    <p class="ing__intro">{ingredientsIntro}</p>
+  </div>
+  <ul class="ing__grid">
+    {ingredients.map((ing) => (
+      <li class="ing">
+        <div class="ing__tags">
+          {ing.tags.map((t) => <span class="ing__tag">{t}</span>)}
+        </div>
+        <p class="ing__nick">{ing.nickname}</p>
+        <h3 class="ing__name">{ing.name}</h3>
+        <p class="ing__exp">{ing.explainer}</p>
+      </li>
+    ))}
+  </ul>
+</Section>
+
+<style>
+  .ing__head { text-align: center; margin-bottom: var(--space-12); display: flex; flex-direction: column; gap: var(--space-2); align-items: center; }
+  .ing__intro { color: var(--text-muted); }
+  .ing__grid { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr; gap: var(--space-6); }
+  .ing {
+    padding: var(--space-8);
+    background: var(--bg-page);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius);
+    display: flex; flex-direction: column; gap: var(--space-2);
+  }
+  .ing__tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-1); }
+  .ing__tag {
+    font-size: var(--text-xs); font-weight: var(--weight-medium);
+    padding: 2px var(--space-3);
+    background: var(--bg-band); border-radius: 999px;
+  }
+  .ing__nick { font-weight: var(--weight-bold); color: var(--accent); font-size: var(--text-sm); text-transform: uppercase; letter-spacing: 0.04em; }
+  .ing__name { font-size: var(--text-xl); }
+  .ing__exp { color: var(--text-muted); }
+  @media (min-width: 768px) { .ing__grid { grid-template-columns: repeat(2, 1fr); } }
+</style>

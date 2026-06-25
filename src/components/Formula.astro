@@ -1,0 +1,52 @@
+---
+/**
+ * Formula.astro (§5) — "The Formula (how it works)": three blocks from the live site.
+ */
+import Section from "./ui/Section.astro";
+
+const blocks = [
+  {
+    title: "Saffron, L-Theanine & GABA",
+    body: "Work in unison to provide tangible stress relief and a brighter mood.",
+  },
+  {
+    title: "Long-Term Resilience",
+    body: "Phosphatidylserine supports your brain's ability to handle daily pressure.",
+  },
+  {
+    title: "The Bonus",
+    body: "Focus and clarity arrive naturally as the side effect of a calm system.",
+  },
+];
+---
+<Section id="how-it-works" labelledby="formula-h">
+  <div class="formula__head">
+    <p class="eyebrow">The Formula (how it works)</p>
+    <h2 id="formula-h">A daily ritual built around calm focus</h2>
+  </div>
+  <ul class="formula__grid">
+    {blocks.map((b) => (
+      <li class="formula__item">
+        <h3 class="formula__label">{b.title}</h3>
+        <p class="formula__note">{b.body}</p>
+      </li>
+    ))}
+  </ul>
+  <p class="formula__foot">Natural fruit juices. No artificial nasties.</p>
+</Section>
+
+<style>
+  .formula__head { text-align: center; display: flex; flex-direction: column; gap: var(--space-2); align-items: center; margin-bottom: var(--space-12); }
+  .formula__grid { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr; gap: var(--space-6); }
+  .formula__item {
+    padding: var(--space-8);
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius);
+    display: flex; flex-direction: column; gap: var(--space-2);
+  }
+  .formula__label { font-size: var(--text-lg); }
+  .formula__note { color: var(--text-muted); }
+  .formula__foot { text-align: center; margin: var(--space-12) auto 0; color: var(--text-muted); font-family: var(--font-heading); font-size: var(--text-lg); }
+  @media (min-width: 900px) { .formula__grid { grid-template-columns: repeat(3, 1fr); } }
+</style>

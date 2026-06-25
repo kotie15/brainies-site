@@ -1,0 +1,42 @@
+---
+/**
+ * index.astro (/) — the long-form sales page.
+ * Assembles all 15 sections in live-site order. Order is the conversion engine —
+ * see docs/PRD.md §8 before reordering.
+ */
+import Base from "../layouts/Base.astro";
+import Announcement from "../components/Announcement.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Benefits from "../components/Benefits.astro";
+import Formula from "../components/Formula.astro";
+import BuyBox from "../components/BuyBox.astro";
+import Ingredients from "../components/Ingredients.astro";
+import WhyAffron from "../components/WhyAffron.astro";
+import Expert from "../components/Expert.astro";
+import Comparison from "../components/Comparison.astro";
+import SocialProof from "../components/SocialProof.astro";
+import ClosingCTA from "../components/ClosingCTA.astro";
+import FAQ from "../components/FAQ.astro";
+import Reviews from "../components/Reviews.astro";
+import Footer from "../components/Footer.astro";
+---
+<Base>
+  <Announcement />
+  <Header />
+  <main id="main">
+    <Hero />
+    <Benefits />
+    <Formula />
+    <BuyBox />
+    <Ingredients />
+    <WhyAffron />
+    <Expert />
+    <Comparison />
+    <SocialProof />
+    <ClosingCTA />
+    <FAQ />
+    <Reviews />
+  </main>
+  <Footer />
+</Base>

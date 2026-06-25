@@ -1,0 +1,17 @@
+{
+  "name": "brainies-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Marketing landing page for Brainies (SuperSaffron Daily Gummies). Static site, deploys to GitHub Pages.",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "devDependencies": {
+    "astro": "^5.2.5"
+  }
+}

@@ -1,0 +1,29 @@
+---
+/**
+ * ClosingCTA.astro (§12) — final emotional close + repeated primary CTA.
+ */
+import Button from "./ui/Button.astro";
+import { site } from "../data/site.js";
+import { href } from "../lib/links.js";
+---
+<section class="closing reveal" aria-labelledby="closing-h">
+  <div class="container closing__inner">
+    <h2 id="closing-h" class="closing__h">{site.closing.headline}</h2>
+    <p class="closing__sub">{site.closing.sub}</p>
+    <Button href={href(site.cta.href)} variant="primary">{site.cta.label}</Button>
+    <p class="closing__guarantee">{site.guarantee}</p>
+  </div>
+</section>
+
+<style>
+  .closing { background: var(--color-maroon); color: var(--color-cream); padding-block: var(--section-y); text-align: center; }
+  .closing__inner { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); }
+  .closing__h { color: var(--color-cream); max-width: 18ch; }
+  .closing__sub { color: color-mix(in srgb, var(--color-cream) 82%, transparent); font-size: var(--text-lg); }
+  .closing__guarantee { font-size: var(--text-sm); color: color-mix(in srgb, var(--color-cream) 70%, transparent); }
+  /* reveal animation keyframes are defined in Section.astro scope; replicate here */
+  .reveal { opacity: 0; transform: translateY(16px); animation: closing-in linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+  @keyframes closing-in { to { opacity: 1; transform: none; } }
+  @supports not (animation-timeline: view()) { .reveal { opacity: 1; transform: none; animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; animation: none; } }
+</style>

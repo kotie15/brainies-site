@@ -1,0 +1,64 @@
+---
+/**
+ * Button.astro — primary/secondary CTA.
+ * Renders an <a> (links/anchors) or <button> (stubbed actions).
+ * variant: "primary" (orange fill, maroon text) | "secondary" (outline).
+ */
+interface Props {
+  href?: string;
+  variant?: "primary" | "secondary";
+  type?: "button" | "submit";
+  class?: string;
+  ["data-stub"]?: boolean;
+}
+const { href, variant = "primary", type = "button", class: cls = "", ...rest } = Astro.props;
+const Tag = href ? "a" : "button";
+---
+<Tag
+  class:list={["btn", `btn--${variant}`, cls]}
+  href={href}
+  type={href ? undefined : type}
+  {...rest}
+>
+  <slot />
+</Tag>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    padding: var(--space-3) var(--space-6);
+    border-radius: var(--radius);
+    font-family: var(--font-body);
+    font-weight: var(--weight-bold);
+    font-size: var(--text-base);
+    text-align: center;
+    border: 1px solid transparent;
+    transition: background var(--dur-fast) var(--ease),
+                transform var(--dur-fast) var(--ease),
+                opacity var(--dur-fast) var(--ease);
+  }
+  .btn:hover { opacity: 1; }
+
+  .btn--primary {
+    background: var(--accent);
+    color: var(--text-on-accent);
+  }
+  .btn--primary:hover {
+    background: color-mix(in srgb, var(--accent) 88%, var(--color-maroon));
+  }
+  .btn--primary:active { transform: translateY(1px); }
+
+  .btn--secondary {
+    background: transparent;
+    color: var(--text-primary);
+    border-color: var(--text-primary);
+    border-radius: var(--radius-sm);
+  }
+  .btn--secondary:hover {
+    background: color-mix(in srgb, var(--color-maroon) 6%, transparent);
+  }
+</style>
